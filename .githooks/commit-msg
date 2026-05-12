@@ -1,0 +1,6 @@
+#!/bin/sh
+# Evita que GitHub liste a cursoragent: quita el trailer que Cursor inyecta.
+msg_file=$1
+[ -n "$msg_file" ] && [ -f "$msg_file" ] || exit 0
+tmp=$(mktemp) || exit 0
+grep -v '^Co-authored-by: Cursor <cursoragent@cursor.com>$' "$msg_file" > "$tmp" && mv "$tmp" "$msg_file"
