@@ -1,0 +1,139 @@
+/* SAT-ViRe Dash — layout general */
+:root {
+  --bg: #0f1419;
+  --card: #1a2332;
+  --muted: #8b9bb4;
+  --accent: #1e8bc3;
+  --ok: #27ae60;
+  --warn: #f39c12;
+  --bad: #e74c3c;
+  --text: #e8eef7;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+header.hero {
+  border-bottom: 1px solid #2a3544;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+header.hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+header.hero .sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 52rem;
+}
+
+.grid-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1px solid #2a3544;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.kpi .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.kpi .value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.kpi .hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.status-bar {
+  background: var(--card);
+  border: 1px solid #2a3544;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.status-bar .ok {
+  color: var(--ok);
+}
+.status-bar .warn {
+  color: var(--warn);
+}
+.status-bar .bad {
+  color: var(--bad);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid #2a3544;
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.table-wrap th,
+.table-wrap td {
+  border: 1px solid #2a3544;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.table-wrap th {
+  background: #243044;
+  color: #cbd5e1;
+}

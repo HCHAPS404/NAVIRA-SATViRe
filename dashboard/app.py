@@ -1,9 +1,12 @@
-"""Panel Dash operativo SAT-ViRe."""
+"""Panel Dash operativo SAT-ViRe — contexto en (casi) tiempo real y mapa de zona."""
 
 from __future__ import annotations
 
+import json
 import os
+import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 import dash
 import plotly.graph_objs as go
@@ -12,152 +15,377 @@ from dash import dcc, html
 
 API_URL = os.environ.get("SATVIRE_API_URL", "http://localhost:8000").rstrip("/")
 API_KEY = os.environ.get("SATVIRE_API_KEY", "devkey")
-# Consultas periódicas a la API (ms). Por defecto 15 s; p. ej. DASH_POLL_MS=5000 para más frecuencia.
-POLL_MS = max(3_000, int(os.environ.get("DASH_POLL_MS", "15000")))
+POLL_MS = max(3_000, int(os.environ.get("DASH_POLL_MS", "12000")))
 
-app = dash.Dash(__name__)
+ROOT = Path(__file__).resolve().parents[1]
+GEO_PATH = Path(os.environ.get("SATVIRE_GEOJSON", str(ROOT / "anexos/A_zonificacion_amenaza/amenaza_villarrica.geojson")))
+
+_AMENAZA_Z = {"alta": 3, "media": 2, "baja": 1}
+
+
+def _load_geo() -> dict | None:
+    try:
+        data = json.loads(GEO_PATH.read_text(encoding="utf-8"))
+        for i, feat in enumerate(data.get("features", [])):
+            feat["id"] = str(i)
+        return data
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+GEOJSON = _load_geo()
+
+app = dash.Dash(__name__, assets_folder="assets")
 app.title = "SAT-ViRe | Panel"
 
 
-def _get(path: str):
+def _headers():
+    return {"X-API-Key": API_KEY}
+
+
+def _get(path: str) -> tuple[dict | list | None, str | None, float]:
     if os.environ.get("DASH_OFFLINE") == "1":
-        raise RuntimeError("DASH_OFFLINE=1")
-    r = requests.get(
-        f"{API_URL}{path}",
-        headers={"X-API-Key": API_KEY},
-        timeout=15,
+        return None, "DASH_OFFLINE=1", 0.0
+    t0 = time.perf_counter()
+    try:
+        r = requests.get(f"{API_URL}{path}", headers=_headers(), timeout=20)
+        r.raise_for_status()
+        dt = (time.perf_counter() - t0) * 1000
+        return r.json(), None, dt
+    except Exception as exc:  # noqa: BLE001
+        dt = (time.perf_counter() - t0) * 1000
+        return None, str(exc), dt
+
+
+def _fig_map() -> go.Figure:
+    fig = go.Figure()
+    if not GEOJSON or not GEOJSON.get("features"):
+        fig.update_layout(title="Mapa: no se encontró GeoJSON (SATVIRE_GEOJSON / anexos/A…)")
+        return fig
+    locs = [str(i) for i in range(len(GEOJSON["features"]))]
+    zs = []
+    for feat in GEOJSON["features"]:
+        a = str(feat.get("properties", {}).get("amenaza", "")).lower()
+        zs.append(_AMENAZA_Z.get(a, 1))
+    fig.add_trace(
+        go.Choroplethmapbox(
+            geojson=GEOJSON,
+            locations=locs,
+            z=zs,
+            text=[
+                f"{f.get('properties', {}).get('amenaza', '?')} — {f.get('properties', {}).get('fuente', '')}"
+                for f in GEOJSON["features"]
+            ],
+            hoverinfo="text",
+            marker_line_width=1,
+            marker_opacity=0.42,
+            colorscale=[[0, "#2ecc71"], [0.5, "#f1c40f"], [1, "#c0392b"]],
+            zmin=1,
+            zmax=3,
+            showscale=True,
+            colorbar=dict(title="Amenaza", tickvals=[1, 2, 3], ticktext=["baja", "media", "alta"]),
+        )
     )
-    r.raise_for_status()
-    return r.json()
+    fig.update_layout(
+        title="Zonificación de amenaza — Villarrica (Anexo A)",
+        mapbox_style="open-street-map",
+        mapbox_zoom=12.8,
+        mapbox_center={"lat": 4.5635, "lon": -74.216},
+        height=380,
+        margin=dict(l=0, r=0, t=40, b=0),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#e8eef7"),
+    )
+    return fig
 
 
-def fetch_predictions():
-    try:
-        return _get("/api/v1/predictions/latest?node_id=GLOBAL").get("items", []), None
-    except Exception as exc:  # noqa: BLE001
-        return [], str(exc)
-
-
-def fetch_alerts():
-    try:
-        return _get("/api/v1/alerts/active").get("items", []), None
-    except Exception as exc:  # noqa: BLE001
-        return [], str(exc)
-
-
-table_style = {
-    "width": "100%",
-    "borderCollapse": "collapse",
-    "marginTop": "0.5rem",
-    "fontSize": "0.9rem",
-}
-cell = {"border": "1px solid #ccc", "padding": "6px 10px", "textAlign": "left"}
-header_cell = {**cell, "background": "#1a5f7a", "color": "#fff"}
-
-
-def predictions_table(items: list) -> html.Table:
+def _fig_context_series(items: list) -> go.Figure:
+    fig = go.Figure()
     if not items:
-        return html.P("Sin predicciones (espere al worker o ejecute seed + reinicio del worker).")
+        fig.update_layout(title="Serie contextual (48 h): sin lecturas")
+        return fig
+    xs = [p["time"] for p in items]
+    pr = [p["precip_mm"] for p in items]
+    lv = [p["lvdt_mm"] for p in items]
+    fig.add_trace(go.Scatter(x=xs, y=pr, name="Lluvia (mm/5 min)", line=dict(color="#3498db")))
+    fig.add_trace(go.Scatter(x=xs, y=lv, name="LVDT (mm)", line=dict(color="#9b59b6"), yaxis="y2"))
+    fig.update_layout(
+        title="Contexto instrumental reciente (API)",
+        height=320,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02),
+        yaxis=dict(title="precip_mm"),
+        yaxis2=dict(title="lvdt_mm", overlaying="y", side="right", showgrid=False),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="#111820",
+        font=dict(color="#e8eef7"),
+        xaxis=dict(gridcolor="#2a3544"),
+        yaxis_gridcolor="#2a3544",
+    )
+    return fig
+
+
+def _fig_predictions(items: list) -> go.Figure:
+    fig = go.Figure()
+    if not items:
+        fig.update_layout(title="Predicciones GLOBAL: sin datos")
+        return fig
+    xs = [p["time"] for p in items][::-1]
+    ys = [p["probability_max"] for p in items][::-1]
+    fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers", name="P máx.", line=dict(color="#1abc9c")))
+    fig.update_layout(
+        title="Probabilidad máxima por ciclo de inferencia",
+        yaxis_range=[0, 1],
+        height=300,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="#111820",
+        font=dict(color="#e8eef7"),
+        xaxis=dict(gridcolor="#2a3544"),
+        yaxis=dict(gridcolor="#2a3544", title="Probabilidad"),
+    )
+    return fig
+
+
+def _kpi_row(ctx: dict | None, err_ctx: str | None) -> html.Div:
+    if err_ctx or not ctx:
+        return html.Div(
+            className="grid-kpi",
+            children=[
+                html.Div(
+                    className="kpi",
+                    children=[
+                        html.Div("Estado", className="label"),
+                        html.Div("Sin contexto API", className="value"),
+                        html.Div(err_ctx or "—", className="hint"),
+                    ],
+                )
+            ],
+        )
+    lp = ctx.get("latest_prediction") or {}
+    lr = ctx.get("latest_reading") or {}
+    p = float(lp.get("probability_max", 0) or 0)
+    lvl = int(lp.get("alert_level", 0) or 0)
+    h_est = ctx.get("model_forecast_horizon_hours_est")
+    ocl = ctx.get("model_output_chunk_length")
+    next_eta = ctx.get("next_inference_eta_utc") or "—"
+    if isinstance(next_eta, str) and len(next_eta) > 19:
+        next_eta = next_eta[:19].replace("T", " ")
+
+    horizon_txt = "—"
+    if h_est is not None and ocl is not None:
+        horizon_txt = f"~{h_est} h ({ocl} pasos × {ctx.get('sensor_cadence_min', 5)} min)"
+
+    return html.Div(
+        className="grid-kpi",
+        children=[
+            html.Div(
+                className="kpi",
+                children=[
+                    html.Div("Última P máx.", className="label"),
+                    html.Div(f"{p:.3f}", className="value"),
+                    html.Div("Prob. remoción (GLOBAL)", className="hint"),
+                ],
+            ),
+            html.Div(
+                className="kpi",
+                children=[
+                    html.Div("Nivel alerta", className="label"),
+                    html.Div(str(lvl), className="value"),
+                    html.Div("Tabla 7 NAVIRA", className="hint"),
+                ],
+            ),
+            html.Div(
+                className="kpi",
+                children=[
+                    html.Div("Lecturas 36 h", className="label"),
+                    html.Div(str(ctx.get("readings_count_36h", "—")), className="value"),
+                    html.Div("Mín. ~400 para inferir", className="hint"),
+                ],
+            ),
+            html.Div(
+                className="kpi",
+                children=[
+                    html.Div("Horizonte modelo (est.)", className="label"),
+                    html.Div(horizon_txt, className="value", style={"fontSize": "1rem"}),
+                    html.Div("Ventana futura del TFT", className="hint"),
+                ],
+            ),
+            html.Div(
+                className="kpi",
+                children=[
+                    html.Div("Próximo ciclo (est.)", className="label"),
+                    html.Div(str(next_eta), className="value", style={"fontSize": "1.05rem"}),
+                    html.Div(f"Cada {ctx.get('worker_interval_sec', '—')} s (worker)", className="hint"),
+                ],
+            ),
+            html.Div(
+                className="kpi",
+                children=[
+                    html.Div("Última telemetría", className="label"),
+                    html.Div(
+                        (lr.get("time") or "—")[:19].replace("T", " ") if lr else "—",
+                        className="value",
+                        style={"fontSize": "1.05rem"},
+                    ),
+                    html.Div(
+                        f"Lluvia {lr.get('precip_mm', '—')} mm · LVDT {lr.get('lvdt_mm', '—')} mm"
+                        if lr
+                        else "Sin lecturas",
+                        className="hint",
+                    ),
+                ],
+            ),
+        ],
+    )
+
+
+def _pred_table(items: list) -> html.Table | html.P:
+    if not items:
+        return html.P("Sin predicciones.")
     hdr = html.Tr(
         [
-            html.Th("Hora (UTC)", style=header_cell),
-            html.Th("P máx.", style=header_cell),
-            html.Th("Nivel", style=header_cell),
-            html.Th("Modelo", style=header_cell),
+            html.Th("Hora UTC"),
+            html.Th("P máx."),
+            html.Th("Nivel"),
+            html.Th("Modelo"),
         ]
     )
     rows = []
-    for p in items[:50]:
+    for p in items[:40]:
         rows.append(
             html.Tr(
                 [
-                    html.Td(p["time"][:19].replace("T", " "), style=cell),
-                    html.Td(f"{float(p['probability_max']):.4f}", style=cell),
-                    html.Td(str(p["alert_level"]), style=cell),
-                    html.Td(p.get("model_version", ""), style=cell),
+                    html.Td(p["time"][:19].replace("T", " ")),
+                    html.Td(f"{float(p['probability_max']):.4f}"),
+                    html.Td(str(p["alert_level"])),
+                    html.Td(p.get("model_version", "")),
                 ]
             )
         )
-    return html.Table([hdr, *rows], style=table_style)
+    return html.Table([hdr, *rows])
 
 
-def alerts_block(items: list, err: str | None) -> html.Div:
+def _alerts_block(items: list, err: str | None) -> html.Div:
     if err:
-        return html.Div([html.Strong("Alertas: "), html.Span(err, style={"color": "#a33"})])
+        return html.Div([html.Strong("Alertas: "), html.Span(err, style={"color": "#e74c3c"})])
     if not items:
-        return html.P("Sin alertas activas en las últimas 24 h.", style={"color": "#555"})
-    lines = [
-        html.Li(f"{a['time'][:19]} — nivel {a['alert_level']} ({a.get('channel', '')})")
-        for a in items[:20]
-    ]
-    return html.Div([html.Strong("Alertas recientes"), html.Ul(lines)])
+        return html.P("Sin alertas en 24 h.", style={"color": "#8b9bb4"})
+    return html.Ul(
+        [
+            html.Li(f"{a['time'][:19]} — nivel {a['alert_level']} ({a.get('channel', '')})")
+            for a in items[:15]
+        ]
+    )
 
 
 app.layout = html.Div(
-    [
-        html.H1("SAT-ViRe — Villarrica"),
-        html.P("Semáforo operativo (Tabla 7 NAVIRA). Los datos se refrescan solos desde la API."),
-        html.Div(id="status", style={"marginBottom": "1rem", "fontFamily": "system-ui, sans-serif"}),
-        dcc.Graph(id="graph"),
-        html.H2("Últimas predicciones (GLOBAL)", style={"fontSize": "1.2rem", "marginTop": "1.5rem"}),
-        html.Div(id="pred_table"),
-        html.H2("Alertas", style={"fontSize": "1.2rem", "marginTop": "1.5rem"}),
-        html.Div(id="alerts"),
+    className="shell",
+    children=[
+        html.Header(
+            className="hero",
+            children=[
+                html.H1("SAT-ViRe — Villarrica"),
+                html.Div(
+                    className="sub",
+                    children=(
+                        "Panel con sondeo automático a la API, contexto instrumental, "
+                        "horizonte predictivo estimado y mapa de amenaza (Anexo A). "
+                        f"Intervalo de actualización UI: {POLL_MS // 1000} s."
+                    ),
+                ),
+            ],
+        ),
+        html.Div(id="kpi_row"),
+        html.Div(id="status_bar", className="status-bar"),
+        html.Div(
+            className="grid-2",
+            children=[
+                html.Div(className="panel", children=[dcc.Graph(id="map_zona", figure=_fig_map(), config={"displayModeBar": False})]),
+                html.Div(className="panel", children=[dcc.Graph(id="graph_context", config={"displayModeBar": True})]),
+            ],
+        ),
+        html.Div(
+            className="grid-2",
+            children=[
+                html.Div(className="panel", children=[dcc.Graph(id="graph_pred", config={"displayModeBar": True})]),
+                html.Div(
+                    className="panel",
+                    children=[
+                        html.H2("Predicciones recientes"),
+                        html.Div(id="pred_table", className="table-wrap"),
+                        html.H2("Alertas"),
+                        html.Div(id="alerts_block"),
+                    ],
+                ),
+            ],
+        ),
         dcc.Interval(id="tick", interval=POLL_MS, n_intervals=0),
     ],
-    style={"maxWidth": "960px", "margin": "0 auto", "padding": "1rem"},
 )
 
 
 @app.callback(
-    dash.Output("graph", "figure"),
+    dash.Output("graph_pred", "figure"),
+    dash.Output("graph_context", "figure"),
     dash.Output("pred_table", "children"),
-    dash.Output("alerts", "children"),
-    dash.Output("status", "children"),
+    dash.Output("alerts_block", "children"),
+    dash.Output("kpi_row", "children"),
+    dash.Output("status_bar", "children"),
+    dash.Output("map_zona", "figure"),
     dash.Input("tick", "n_intervals"),
 )
 def refresh(_):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
-    preds, err_p = fetch_predictions()
-    alerts, err_a = fetch_alerts()
+    timings: list[str] = []
+    errs: list[str] = []
 
-    if err_p:
-        fig = go.Figure()
-        fig.update_layout(title=f"Sin gráfico: {err_p}")
-        status = html.Div(
-            [
-                html.Span(f"Última consulta: {now} — ", style={"fontWeight": "600"}),
-                html.Span("API de predicciones no disponible.", style={"color": "#c0392b"}),
-                html.Br(),
-                html.Small(f"URL: {API_URL}"),
-            ]
-        )
-        return fig, html.P(err_p), alerts_block([], err_a), status
+    ctx, e_ctx, ms_ctx = _get("/api/v1/context")
+    timings.append(f"contexto {ms_ctx:.0f} ms")
+    if e_ctx:
+        errs.append(f"contexto: {e_ctx}")
 
-    if not preds:
-        fig = go.Figure()
-        fig.update_layout(title="Sin predicciones aún (worker o datos insuficientes)")
-        status = html.Div(
-            [
-                html.Span(f"Última consulta: {now} — ", style={"fontWeight": "600"}),
-                html.Span("API OK; aún no hay filas en predictions.", style={"color": "#2980b9"}),
-            ]
-        )
-        return fig, predictions_table([]), alerts_block(alerts, err_a), status
+    preds_j, e_p, ms_p = _get("/api/v1/predictions/latest?node_id=GLOBAL")
+    timings.append(f"predicciones {ms_p:.0f} ms")
+    if e_p:
+        errs.append(f"predicciones: {e_p}")
+    items = (preds_j or {}).get("items", []) if isinstance(preds_j, dict) else []
 
-    xs = [p["time"] for p in preds][::-1]
-    ys = [p["probability_max"] for p in preds][::-1]
-    fig = go.Figure(data=[go.Scatter(x=xs, y=ys, mode="lines+markers", name="P máx.")])
-    fig.update_layout(title="Probabilidad máxima por ciclo", yaxis_range=[0, 1])
+    read_j, e_r, ms_r = _get("/api/v1/readings/recent?limit=400")
+    timings.append(f"lecturas {ms_r:.0f} ms")
+    if e_r:
+        errs.append(f"lecturas: {e_r}")
+    ritems = (read_j or {}).get("items", []) if isinstance(read_j, dict) else []
 
-    err_note = f" | alertas: {err_a}" if err_a else ""
-    status = html.Div(
-        [
-            html.Span(f"Última consulta: {now} — ", style={"fontWeight": "600"}),
-            html.Span(f"API OK — {len(preds)} punto(s) en ventana.{err_note}", style={"color": "#1e8449"}),
-        ]
+    al_j, e_a, ms_a = _get("/api/v1/alerts/active")
+    timings.append(f"alertas {ms_a:.0f} ms")
+    if e_a:
+        errs.append(f"alertas: {e_a}")
+    aitems = (al_j or {}).get("items", []) if isinstance(al_j, dict) else []
+
+    ctx_dict = ctx if isinstance(ctx, dict) else None
+    status_children: list = [
+        html.Span(f"Última ronda UI: {now} — ", style={"fontWeight": "600"}),
+        html.Span(" · ".join(timings), className="ok" if not errs else "warn"),
+        html.Br(),
+        html.Small(
+            "Actualización automática en esta ventana; el worker reevalúa con el intervalo "
+            f"configurado en el backend (p. ej. {ctx_dict.get('worker_interval_sec', '—') if ctx_dict else '—'} s)."
+        ),
+    ]
+    if errs:
+        status_children.extend([html.Br(), html.Span("; ".join(errs), className="bad")])
+    status_children.extend([html.Br(), html.Small(f"API base: {API_URL}")])
+    status = html.Div(status_children)
+
+    return (
+        _fig_predictions(items),
+        _fig_context_series(ritems),
+        _pred_table(items),
+        _alerts_block(aitems, e_a),
+        _kpi_row(ctx_dict, e_ctx),
+        status,
+        _fig_map(),
     )
-    return fig, predictions_table(preds), alerts_block(alerts, err_a), status
 
 
 if __name__ == "__main__":

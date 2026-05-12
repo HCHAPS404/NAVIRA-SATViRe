@@ -19,6 +19,9 @@ services:
       DATABASE_URL: postgresql://satvire:satvire@db:5432/satvire
       API_KEY: devkey
       PORT: "8000"
+      WORKER_INTERVAL_SEC: "120"
+      TFT_MODEL_DIR: /app/anexos/D_modelo_tft/models/run_quick
+      SENSOR_CADENCE_MIN: "5"
     ports:
       - "8000:8000"
     depends_on:

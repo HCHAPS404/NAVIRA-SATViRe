@@ -134,7 +134,12 @@ export DASH_PORT=8050
 python dashboard/app.py
 ```
 
-El panel muestra el gráfico de probabilidades, una **tabla** de las últimas predicciones `GLOBAL` y **alertas** recientes; todo se **actualiza solo** según `DASH_POLL_MS`.
+El panel incluye **KPIs** (última probabilidad, nivel, lecturas en 36 h, **horizonte predictivo estimado** a partir de `model_meta.json`, **próximo ciclo de inferencia** aproximado), **serie contextual** de precipitación/LVDT (`GET /api/v1/readings/recent`), **mapa** de zonificación de amenaza (GeoJSON del Anexo A; opcional `SATVIRE_GEOJSON=/ruta/al/archivo.geojson`), gráfico de predicciones, tabla y alertas. Estilos en `dashboard/assets/style.css`. Todo se **actualiza solo** según `DASH_POLL_MS`.
+
+Endpoints útiles para integraciones (cabecera `X-API-Key`):
+
+- `GET /api/v1/context` — hora del servidor, conteo de lecturas 36 h, última telemetría, última predicción GLOBAL, `next_inference_eta_utc` (estimado), horizonte del modelo.  
+- `GET /api/v1/readings/recent?limit=400&node_id=NODO-01` — serie reciente para contexto (hasta 2000 puntos).
 
 ### 6. Orden mínimo para ver stack + Dash en local
 
