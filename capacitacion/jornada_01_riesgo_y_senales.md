@@ -1,4 +1,4 @@
-# Jornada 1 — comprension del riesgo y senales en terreno
+# Jornada 1 — comprension del riesgo y señales en terreno
 
 Duracion sugerida: 3 h. Publico: lideres comunitarios y brigadistas juveniles.
 
