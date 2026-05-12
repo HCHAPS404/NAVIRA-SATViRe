@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a4be0f29441ecf18d13695973bb53d5c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_a4be0f29441ecf18d13695973bb53d5c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a4be0f29441ecf18d13695973bb53d5c = L.map(
+                "map_a4be0f29441ecf18d13695973bb53d5c",
+                {
+                    center: [4.5615, -74.2145],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 16,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f3383cf0760f9b1fed2021a522b8f444 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f3383cf0760f9b1fed2021a522b8f444.addTo(map_a4be0f29441ecf18d13695973bb53d5c);
+        
+    
+        function geo_json_1da743d68ac6e4283856673244e172af_styler(feature) {
+            switch(feature.properties.ruta) {
+                default:
+                    return {"color": "#08519c", "opacity": 0.85, "weight": 4};
+            }
+        }
+
+        function geo_json_1da743d68ac6e4283856673244e172af_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1da743d68ac6e4283856673244e172af = L.geoJson(null, {
+                onEachFeature: geo_json_1da743d68ac6e4283856673244e172af_onEachFeature,
+            
+                style: geo_json_1da743d68ac6e4283856673244e172af_styler,
+            ...{
+}
+        });
+
+        function geo_json_1da743d68ac6e4283856673244e172af_add (data) {
+            geo_json_1da743d68ac6e4283856673244e172af
+                .addData(data);
+        }
+            geo_json_1da743d68ac6e4283856673244e172af_add({"crs": {"properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}, "type": "name"}, "features": [{"geometry": {"coordinates": [[-74.221, 4.567], [-74.2185, 4.5655], [-74.2155, 4.5635], [-74.2125, 4.561]], "type": "LineString"}, "properties": {"destino": "Cancha deportiva Altos de Cazuca", "distancia_m": 650, "ruta": "Ruta1_Norte_Canteras", "tiempo_min_aprox": 8, "via": "Descenso Carrera 6A hacia Avenida Ciudad de Cali"}, "type": "Feature"}, {"geometry": {"coordinates": [[-74.218, 4.5625], [-74.2165, 4.561], [-74.2145, 4.5595], [-74.212, 4.5575]], "type": "LineString"}, "properties": {"destino": "Institucion Educativa Compartir", "distancia_m": 800, "ruta": "Ruta2_Central_Villarrica", "tiempo_min_aprox": 10, "via": "Diagonal 24 hacia Calle 40 Sur"}, "type": "Feature"}, {"geometry": {"coordinates": [[-74.217, 4.559], [-74.215, 4.557], [-74.213, 4.555], [-74.211, 4.553]], "type": "LineString"}, "properties": {"destino": "Polideportivo La Despensa", "distancia_m": 1100, "ruta": "Ruta3_Sur_LaCabana", "tiempo_min_aprox": 14, "via": "Carrera 7 hacia Calle 47 Sur"}, "type": "Feature"}], "name": "Rutas_evacuacion_Villarrica_SATViRe", "type": "FeatureCollection"});
+
+        
+    
+            geo_json_1da743d68ac6e4283856673244e172af.addTo(map_a4be0f29441ecf18d13695973bb53d5c);
+        
+    
+            var marker_defa4f35ebb7d50c98377db3d5bdb60a = L.marker(
+                [4.561, -74.2125],
+                {
+}
+            ).addTo(map_a4be0f29441ecf18d13695973bb53d5c);
+        
+    
+            var icon_13ec5c0e5780ff1760a18a5af191de7f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_65d5f2662cfe83a9afed7e03ca707a0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e7f4dbfabbaa87d45d474dcbaed357d = $(`<div id="html_1e7f4dbfabbaa87d45d474dcbaed357d" style="width: 100.0%; height: 100.0%;">Cancha deportiva Altos de Cazuca</div>`)[0];
+                popup_65d5f2662cfe83a9afed7e03ca707a0c.setContent(html_1e7f4dbfabbaa87d45d474dcbaed357d);
+            
+        
+
+        marker_defa4f35ebb7d50c98377db3d5bdb60a.bindPopup(popup_65d5f2662cfe83a9afed7e03ca707a0c)
+        ;
+
+        
+    
+    
+                marker_defa4f35ebb7d50c98377db3d5bdb60a.setIcon(icon_13ec5c0e5780ff1760a18a5af191de7f);
+            
+    
+            var marker_68cee80be93ad6326e746e3fa4de63ad = L.marker(
+                [4.5575, -74.212],
+                {
+}
+            ).addTo(map_a4be0f29441ecf18d13695973bb53d5c);
+        
+    
+            var icon_42d4cda9a49014b196be706006935606 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_935f807efc413293605c10e2aa08caf7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eaeb6f47e2afa3a1fb0360dc9a1738e8 = $(`<div id="html_eaeb6f47e2afa3a1fb0360dc9a1738e8" style="width: 100.0%; height: 100.0%;">Institucion Educativa Compartir</div>`)[0];
+                popup_935f807efc413293605c10e2aa08caf7.setContent(html_eaeb6f47e2afa3a1fb0360dc9a1738e8);
+            
+        
+
+        marker_68cee80be93ad6326e746e3fa4de63ad.bindPopup(popup_935f807efc413293605c10e2aa08caf7)
+        ;
+
+        
+    
+    
+                marker_68cee80be93ad6326e746e3fa4de63ad.setIcon(icon_42d4cda9a49014b196be706006935606);
+            
+    
+            var marker_ae65bfe1aae725c1482dfb234ed821d2 = L.marker(
+                [4.553, -74.211],
+                {
+}
+            ).addTo(map_a4be0f29441ecf18d13695973bb53d5c);
+        
+    
+            var icon_df014254a21a05f700c70a1310ac9547 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "flag",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ab54c12ebdbbb221a9b87bebed327735 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1865a417521d65f5e2ca4f5eec41a9fc = $(`<div id="html_1865a417521d65f5e2ca4f5eec41a9fc" style="width: 100.0%; height: 100.0%;">Polideportivo La Despensa</div>`)[0];
+                popup_ab54c12ebdbbb221a9b87bebed327735.setContent(html_1865a417521d65f5e2ca4f5eec41a9fc);
+            
+        
+
+        marker_ae65bfe1aae725c1482dfb234ed821d2.bindPopup(popup_ab54c12ebdbbb221a9b87bebed327735)
+        ;
+
+        
+    
+    
+                marker_ae65bfe1aae725c1482dfb234ed821d2.setIcon(icon_df014254a21a05f700c70a1310ac9547);
+            
+    
+            var layer_control_c75f7ff2361df0c7e30202fad903e878_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_f3383cf0760f9b1fed2021a522b8f444,
+                },
+                overlays :  {
+                    "Rutas" : geo_json_1da743d68ac6e4283856673244e172af,
+                },
+            };
+            let layer_control_c75f7ff2361df0c7e30202fad903e878 = L.control.layers(
+                layer_control_c75f7ff2361df0c7e30202fad903e878_layers.base_layers,
+                layer_control_c75f7ff2361df0c7e30202fad903e878_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_a4be0f29441ecf18d13695973bb53d5c);
+
+        
+</script>
+</html>

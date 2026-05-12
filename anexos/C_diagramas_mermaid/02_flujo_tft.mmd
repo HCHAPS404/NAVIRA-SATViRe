@@ -1,0 +1,7 @@
+flowchart LR
+    ING[Ingesta JSON 5 min] --> STORE[(Hypertable lecturas)]
+    STORE --> FEAT[Ensamble ventana 24h]
+    FEAT --> TFT[TFT Darts]
+    TFT --> PRED[Serie probabilidad multihorizonte]
+    PRED --> MAP[Umbralizacion Tabla 7]
+    MAP --> OUT[Alertas SMS WhatsApp Radio]

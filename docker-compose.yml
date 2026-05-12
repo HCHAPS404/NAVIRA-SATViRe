@@ -1,0 +1,56 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: satvire
+      POSTGRES_PASSWORD: satvire
+      POSTGRES_DB: satvire
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/zz_satvire.sql:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://satvire:satvire@db:5432/satvire
+      API_KEY: devkey
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "satvire.worker"]
+    environment:
+      DATABASE_URL: postgresql://satvire:satvire@db:5432/satvire
+      TFT_MODEL_DIR: /app/anexos/D_modelo_tft/models/run_quick
+      WORKER_INTERVAL_SEC: "120"
+      TWILIO_ACCOUNT_SID: ""
+      TWILIO_AUTH_TOKEN: ""
+      TWILIO_FROM_NUMBER: ""
+      TWILIO_TO_NUMBER: ""
+    depends_on:
+      - db
+      - api
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./dashboard/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - db
+
+volumes:
+  dbdata:

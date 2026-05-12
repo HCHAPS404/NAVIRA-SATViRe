@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Normal
+    Normal --> Vigilancia: P mayor o igual 0.30 persistente
+    Vigilancia --> Alerta: P mayor o igual 0.60 persistente
+    Alerta --> Evacuacion: P mayor o igual 0.80 persistente
+    Evacuacion --> Alerta: P menor 0.80 con margen
+    Alerta --> Vigilancia: P menor 0.60 con margen
+    Vigilancia --> Normal: P menor 0.30 con margen

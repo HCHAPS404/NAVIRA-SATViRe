@@ -1,0 +1,14 @@
+[Unit]
+Description=SAT-ViRe gateway forwarder
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Environment=SATVIRE_API_URL=https://api.ejemplo.gov.co
+Environment=SATVIRE_API_KEY=cambiar
+ExecStart=/usr/bin/python3 /opt/sat-vire/gateway/lora_packet_forwarder.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

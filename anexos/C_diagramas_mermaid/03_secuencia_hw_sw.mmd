@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant Nodo as Nodo ESP32
+    participant GW as Gateway Pi
+    participant API as API Flask
+    participant DB as TimescaleDB
+    participant W as Worker TFT
+    participant D as Dispatcher
+
+    Nodo->>GW: Uplink LoRa JSON cifrado
+    GW->>API: POST ingest API key
+    API->>DB: INSERT sensor_readings
+    W->>DB: SELECT ventana 24h
+    W->>W: Escalado inferencia TFT
+    W->>DB: INSERT predictions
+    W->>D: Nivel alerta si cambio
+    D->>D: SMS WhatsApp plantilla

@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: TimescaleSATViRe
+    type: postgres
+    access: proxy
+    url: db:5432
+    database: satvire
+    user: satvire
+    secureJsonData:
+      password: satvire
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: true
+    isDefault: true
+    editable: true

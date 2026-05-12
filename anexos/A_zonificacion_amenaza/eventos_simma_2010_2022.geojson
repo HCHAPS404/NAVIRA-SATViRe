@@ -1,0 +1,710 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2164881169206,
+          4.564657496246886
+        ]
+      },
+      "properties": {
+        "id": 1,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.20917473594763,
+          4.5636221507710975
+        ]
+      },
+      "properties": {
+        "id": 2,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21562846026754,
+          4.564961233117349
+        ]
+      },
+      "properties": {
+        "id": 3,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22063776467024,
+          4.56413099502946
+        ]
+      },
+      "properties": {
+        "id": 4,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21373681783663,
+          4.56722274559772
+        ]
+      },
+      "properties": {
+        "id": 5,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22204108642845,
+          4.56183741388887
+        ]
+      },
+      "properties": {
+        "id": 6,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22209460666888,
+          4.567406089878038
+        ]
+      },
+      "properties": {
+        "id": 7,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21275170352061,
+          4.558960683700069
+        ]
+      },
+      "properties": {
+        "id": 8,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.20827600197762,
+          4.569112335592381
+        ]
+      },
+      "properties": {
+        "id": 9,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21336420073023,
+          4.565271189750364
+        ]
+      },
+      "properties": {
+        "id": 10,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22105884152533,
+          4.558665008106446
+        ]
+      },
+      "properties": {
+        "id": 11,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21531009037436,
+          4.559155062156858
+        ]
+      },
+      "properties": {
+        "id": 12,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22055177192664,
+          4.561161373150318
+        ]
+      },
+      "properties": {
+        "id": 13,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22303371986702,
+          4.563603279073456
+        ]
+      },
+      "properties": {
+        "id": 14,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21667176769182,
+          4.5677666984137035
+        ]
+      },
+      "properties": {
+        "id": 15,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21545357622115,
+          4.565543208787111
+        ]
+      },
+      "properties": {
+        "id": 16,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2157535161408,
+          4.565786944850794
+        ]
+      },
+      "properties": {
+        "id": 17,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2164113868352,
+          4.561559791896303
+        ]
+      },
+      "properties": {
+        "id": 18,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.20803632889282,
+          4.569452608058218
+        ]
+      },
+      "properties": {
+        "id": 19,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21047665898286,
+          4.5662859058364775
+        ]
+      },
+      "properties": {
+        "id": 20,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21861320313626,
+          4.5610263249176874
+        ]
+      },
+      "properties": {
+        "id": 21,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21901988081663,
+          4.559272458495159
+        ]
+      },
+      "properties": {
+        "id": 22,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21162253776063,
+          4.562904397854104
+        ]
+      },
+      "properties": {
+        "id": 23,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21037795386084,
+          4.562751648848765
+        ]
+      },
+      "properties": {
+        "id": 24,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.20865034305854,
+          4.56782040750633
+        ]
+      },
+      "properties": {
+        "id": 25,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22349155347564,
+          4.560806891562026
+        ]
+      },
+      "properties": {
+        "id": 26,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.20939078511438,
+          4.563669860036151
+        ]
+      },
+      "properties": {
+        "id": 27,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2083044364118,
+          4.562871668268873
+        ]
+      },
+      "properties": {
+        "id": 28,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22236790567058,
+          4.565424004034575
+        ]
+      },
+      "properties": {
+        "id": 29,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21143308169052,
+          4.561467531455352
+        ]
+      },
+      "properties": {
+        "id": 30,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22214926492555,
+          4.562158441880097
+        ]
+      },
+      "properties": {
+        "id": 31,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.20855681864279,
+          4.5668384456869315
+        ]
+      },
+      "properties": {
+        "id": 32,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22167112896899,
+          4.561210267437825
+        ]
+      },
+      "properties": {
+        "id": 33,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22193378221117,
+          4.559158827432352
+        ]
+      },
+      "properties": {
+        "id": 34,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21114616656642,
+          4.560454459410182
+        ]
+      },
+      "properties": {
+        "id": 35,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21483092530504,
+          4.5634216736525115
+        ]
+      },
+      "properties": {
+        "id": 36,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.220544391563,
+          4.5665508363728575
+        ]
+      },
+      "properties": {
+        "id": 37,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2214700102024,
+          4.565580866360823
+        ]
+      },
+      "properties": {
+        "id": 38,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22169412619158,
+          4.56312831178971
+        ]
+      },
+      "properties": {
+        "id": 39,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22020058206836,
+          4.5614677447490966
+        ]
+      },
+      "properties": {
+        "id": 40,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.2084505996286,
+          4.567337526533903
+        ]
+      },
+      "properties": {
+        "id": 41,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.218785750177,
+          4.568233516240238
+        ]
+      },
+      "properties": {
+        "id": 42,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22023399156777,
+          4.562837021007793
+        ]
+      },
+      "properties": {
+        "id": 43,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21025715802362,
+          4.565560192222495
+        ]
+      },
+      "properties": {
+        "id": 44,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22194484234114,
+          4.569382318672612
+        ]
+      },
+      "properties": {
+        "id": 45,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.22019472778705,
+          4.561341053136478
+        ]
+      },
+      "properties": {
+        "id": 46,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.21152330980853,
+          4.562118509681025
+        ]
+      },
+      "properties": {
+        "id": 47,
+        "periodo": "2010-2022",
+        "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial"
+      }
+    }
+  ]
+}

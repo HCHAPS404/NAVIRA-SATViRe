@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph nivel1 [Nivel 1 tecnico automatico]
+        A1[SMS y WhatsApp al lider]
+    end
+    subgraph nivel2 [Nivel 2 comunitario humano]
+        A2[Verificacion campo megafono pito]
+        A3[Radio Baofeng UV5R respaldo]
+    end
+    subgraph nivel3 [Nivel 3 institucional]
+        A4[OGRD Soacha y Defensa Civil]
+        A5[Radio Nuevo Milenio 101.4 FM]
+    end
+    TFT[Salida probabilidad TFT] --> A1
+    A1 --> A2
+    A2 --> A3
+    A1 --> A4
+    A2 --> A5

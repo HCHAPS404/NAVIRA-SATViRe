@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+ENV/
+.env
+.env.local
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Darts / PyTorch (logs locales de entrenamiento)
+darts_logs/
+lightning_logs/
+
+# Node / Dash
+node_modules/
+
+# PlatformIO
+.pio/
+.vscode/.browse.c_cpp.db*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+
+# Generated maps (optional regenerate)
+# anexos/*/mapa_*.html
+
+# Docker
+*.log

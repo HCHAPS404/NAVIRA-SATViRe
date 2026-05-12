@@ -1,0 +1,26 @@
+flowchart TB
+    subgraph campo [Campo]
+        N1[Nodo ESP32 LoRa]
+        N2[Nodo ESP32 LoRa]
+        N3[Nodo ESP32 LoRa]
+    end
+    subgraph transporte [Transporte]
+        GW[Gateway Raspberry Pi SX1302]
+    end
+    subgraph nube [Nube VPS]
+        API[API Flask TimescaleDB]
+        TFT[Motor TFT Darts]
+        AL[Motor niveles alerta Tabla 7]
+    end
+    subgraph comunidad [Comunidad e instituciones]
+        L1[Linea comunitaria]
+        OGRD[OGRD Soacha]
+    end
+    N1 --> GW
+    N2 --> GW
+    N3 --> GW
+    GW --> API
+    API --> TFT
+    TFT --> AL
+    AL --> L1
+    AL --> OGRD

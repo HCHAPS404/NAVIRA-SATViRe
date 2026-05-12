@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_53d3d08f6df57e42a0743f0345848a99 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_53d3d08f6df57e42a0743f0345848a99" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_53d3d08f6df57e42a0743f0345848a99 = L.map(
+                "map_53d3d08f6df57e42a0743f0345848a99",
+                {
+                    center: [4.5645, -74.2155],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 15,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_063b055d11bb49f70988975e7d6e12ef = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_063b055d11bb49f70988975e7d6e12ef.addTo(map_53d3d08f6df57e42a0743f0345848a99);
+        
+    
+        function geo_json_d7f8b94fc3175e3085fb384f8342b68f_styler(feature) {
+            switch(feature.properties.amenaza) {
+                case "alta": 
+                    return {"color": "#333333", "fillColor": "#d73027", "fillOpacity": 0.35, "weight": 1};
+                case "baja": 
+                    return {"color": "#333333", "fillColor": "#fee08b", "fillOpacity": 0.35, "weight": 1};
+                default:
+                    return {"color": "#333333", "fillColor": "#fc8d59", "fillOpacity": 0.35, "weight": 1};
+            }
+        }
+
+        function geo_json_d7f8b94fc3175e3085fb384f8342b68f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d7f8b94fc3175e3085fb384f8342b68f = L.geoJson(null, {
+                onEachFeature: geo_json_d7f8b94fc3175e3085fb384f8342b68f_onEachFeature,
+            
+                style: geo_json_d7f8b94fc3175e3085fb384f8342b68f_styler,
+            ...{
+}
+        });
+
+        function geo_json_d7f8b94fc3175e3085fb384f8342b68f_add (data) {
+            geo_json_d7f8b94fc3175e3085fb384f8342b68f
+                .addData(data);
+        }
+            geo_json_d7f8b94fc3175e3085fb384f8342b68f_add({"crs": {"properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}, "type": "name"}, "features": [{"geometry": {"coordinates": [[[-74.2235, 4.5585], [-74.208, 4.5585], [-74.208, 4.5695], [-74.2235, 4.5695], [-74.2235, 4.5585]]], "type": "Polygon"}, "properties": {"amenaza": "alta", "fuente": "SGC SIMMA 2022; informe SAT-ViRe", "nota": "Poligono orientativo; validar en campo con PMGRD Soacha 2023"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-74.228, 4.556], [-74.2055, 4.556], [-74.2055, 4.572], [-74.228, 4.572], [-74.228, 4.556]]], "type": "Polygon"}, "properties": {"amenaza": "media", "fuente": "SGC 2022; transicion ladera-bajio"}, "type": "Feature"}, {"geometry": {"coordinates": [[[-74.235, 4.552], [-74.2, 4.552], [-74.2, 4.576], [-74.235, 4.576], [-74.235, 4.552]]], "type": "Polygon"}, "properties": {"amenaza": "baja", "fuente": "buffer perimetral"}, "type": "Feature"}], "name": "SAT-ViRe_zonificacion_amenaza_villarrica", "type": "FeatureCollection"});
+
+        
+    
+            geo_json_d7f8b94fc3175e3085fb384f8342b68f.addTo(map_53d3d08f6df57e42a0743f0345848a99);
+        
+    
+
+        function geo_json_63588c78ceecfcf3a6451517b6f45b4e_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_63588c78ceecfcf3a6451517b6f45b4e = L.geoJson(null, {
+                onEachFeature: geo_json_63588c78ceecfcf3a6451517b6f45b4e_onEachFeature,
+            
+            ...{
+}
+        });
+
+        function geo_json_63588c78ceecfcf3a6451517b6f45b4e_add (data) {
+            geo_json_63588c78ceecfcf3a6451517b6f45b4e
+                .addData(data);
+        }
+            geo_json_63588c78ceecfcf3a6451517b6f45b4e_add({"features": [{"geometry": {"coordinates": [-74.2164881169206, 4.564657496246886], "type": "Point"}, "properties": {"id": 1, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.20917473594763, 4.5636221507710975], "type": "Point"}, "properties": {"id": 2, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21562846026754, 4.564961233117349], "type": "Point"}, "properties": {"id": 3, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22063776467024, 4.56413099502946], "type": "Point"}, "properties": {"id": 4, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21373681783663, 4.56722274559772], "type": "Point"}, "properties": {"id": 5, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22204108642845, 4.56183741388887], "type": "Point"}, "properties": {"id": 6, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22209460666888, 4.567406089878038], "type": "Point"}, "properties": {"id": 7, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21275170352061, 4.558960683700069], "type": "Point"}, "properties": {"id": 8, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.20827600197762, 4.569112335592381], "type": "Point"}, "properties": {"id": 9, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21336420073023, 4.565271189750364], "type": "Point"}, "properties": {"id": 10, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22105884152533, 4.558665008106446], "type": "Point"}, "properties": {"id": 11, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21531009037436, 4.559155062156858], "type": "Point"}, "properties": {"id": 12, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22055177192664, 4.561161373150318], "type": "Point"}, "properties": {"id": 13, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22303371986702, 4.563603279073456], "type": "Point"}, "properties": {"id": 14, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21667176769182, 4.5677666984137035], "type": "Point"}, "properties": {"id": 15, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21545357622115, 4.565543208787111], "type": "Point"}, "properties": {"id": 16, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.2157535161408, 4.565786944850794], "type": "Point"}, "properties": {"id": 17, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.2164113868352, 4.561559791896303], "type": "Point"}, "properties": {"id": 18, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.20803632889282, 4.569452608058218], "type": "Point"}, "properties": {"id": 19, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21047665898286, 4.5662859058364775], "type": "Point"}, "properties": {"id": 20, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21861320313626, 4.5610263249176874], "type": "Point"}, "properties": {"id": 21, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21901988081663, 4.559272458495159], "type": "Point"}, "properties": {"id": 22, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21162253776063, 4.562904397854104], "type": "Point"}, "properties": {"id": 23, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21037795386084, 4.562751648848765], "type": "Point"}, "properties": {"id": 24, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.20865034305854, 4.56782040750633], "type": "Point"}, "properties": {"id": 25, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22349155347564, 4.560806891562026], "type": "Point"}, "properties": {"id": 26, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.20939078511438, 4.563669860036151], "type": "Point"}, "properties": {"id": 27, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.2083044364118, 4.562871668268873], "type": "Point"}, "properties": {"id": 28, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22236790567058, 4.565424004034575], "type": "Point"}, "properties": {"id": 29, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21143308169052, 4.561467531455352], "type": "Point"}, "properties": {"id": 30, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22214926492555, 4.562158441880097], "type": "Point"}, "properties": {"id": 31, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.20855681864279, 4.5668384456869315], "type": "Point"}, "properties": {"id": 32, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22167112896899, 4.561210267437825], "type": "Point"}, "properties": {"id": 33, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22193378221117, 4.559158827432352], "type": "Point"}, "properties": {"id": 34, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21114616656642, 4.560454459410182], "type": "Point"}, "properties": {"id": 35, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21483092530504, 4.5634216736525115], "type": "Point"}, "properties": {"id": 36, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.220544391563, 4.5665508363728575], "type": "Point"}, "properties": {"id": 37, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.2214700102024, 4.565580866360823], "type": "Point"}, "properties": {"id": 38, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22169412619158, 4.56312831178971], "type": "Point"}, "properties": {"id": 39, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22020058206836, 4.5614677447490966], "type": "Point"}, "properties": {"id": 40, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.2084505996286, 4.567337526533903], "type": "Point"}, "properties": {"id": 41, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.218785750177, 4.568233516240238], "type": "Point"}, "properties": {"id": 42, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22023399156777, 4.562837021007793], "type": "Point"}, "properties": {"id": 43, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21025715802362, 4.565560192222495], "type": "Point"}, "properties": {"id": 44, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22194484234114, 4.569382318672612], "type": "Point"}, "properties": {"id": 45, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.22019472778705, 4.561341053136478], "type": "Point"}, "properties": {"id": 46, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}, {"geometry": {"coordinates": [-74.21152330980853, 4.562118509681025], "type": "Point"}, "properties": {"id": 47, "nota": "Punto ilustrativo para visualizacion; ver SIMMA oficial", "periodo": "2010-2022"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_63588c78ceecfcf3a6451517b6f45b4e.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+            geo_json_63588c78ceecfcf3a6451517b6f45b4e.addTo(map_53d3d08f6df57e42a0743f0345848a99);
+        
+    
+            var layer_control_ceda430a3b0a0cf72c05761451ebc3b5_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_063b055d11bb49f70988975e7d6e12ef,
+                },
+                overlays :  {
+                    "Zonificacion amenaza" : geo_json_d7f8b94fc3175e3085fb384f8342b68f,
+                    "Eventos ilustrativos" : geo_json_63588c78ceecfcf3a6451517b6f45b4e,
+                },
+            };
+            let layer_control_ceda430a3b0a0cf72c05761451ebc3b5 = L.control.layers(
+                layer_control_ceda430a3b0a0cf72c05761451ebc3b5_layers.base_layers,
+                layer_control_ceda430a3b0a0cf72c05761451ebc3b5_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_53d3d08f6df57e42a0743f0345848a99);
+
+        
+</script>
+</html>

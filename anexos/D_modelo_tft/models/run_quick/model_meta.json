@@ -1,0 +1,23 @@
+{
+  "input_chunk_length": 96,
+  "output_chunk_length": 24,
+  "past_cols": [
+    "precip_5min",
+    "precip_acum_1h",
+    "precip_acum_24h",
+    "lvdt_mm",
+    "lvdt_velocity",
+    "pendiente_grados",
+    "cohesion_kpa",
+    "friccion_grados",
+    "formacion_geologica"
+  ],
+  "future_cols": [
+    "hora_sin",
+    "hora_cos",
+    "dia_sin",
+    "dia_cos",
+    "forecast_ideam_24h"
+  ],
+  "quick": true
+}
