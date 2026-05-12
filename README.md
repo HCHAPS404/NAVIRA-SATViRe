@@ -71,17 +71,26 @@ La API queda en `http://localhost:8000` con clave por defecto `devkey` (cámbiel
 
 ### 3. Datos sintéticos y entrenamiento TFT (Anexo D)
 
-Con Python 3.11+:
+Atajo (crea `.venv`, instala dependencias CPU, regenera datos, entrena en modo rápido e infiere):
+
+```bash
+./scripts/probar_ia.sh
+```
+
+Equivalente manual con Python 3.11+:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+pip install -U "pip>=24" "setuptools>=68,<82" wheel
 pip install -e anexos/D_modelo_tft folium pandas pyarrow scikit-learn
 python -m tft_model.data_generator --days 120 --output anexos/D_modelo_tft/data/synthetic.parquet
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install "darts>=0.29" "pytorch-lightning>=2.1"
 python -m tft_model.train --quick --data anexos/D_modelo_tft/data/synthetic.parquet \
   --output-dir anexos/D_modelo_tft/models/run_quick
+python -m tft_model.infer --model-dir anexos/D_modelo_tft/models/run_quick \
+  --data anexos/D_modelo_tft/data/synthetic.parquet
 ```
 
 Los artefactos (`tft_model/`, `scalers.pkl`, `model_meta.json`) quedan bajo `anexos/D_modelo_tft/models/run_quick/` en esta rama de referencia.
@@ -138,6 +147,7 @@ La histéresis está implementada en `anexos/D_modelo_tft/src/tft_model/alert_le
 ├── LICENSE
 ├── docker-compose.yml
 ├── Dockerfile
+├── scripts/
 ├── docs/
 ├── anexos/
 ├── backend/

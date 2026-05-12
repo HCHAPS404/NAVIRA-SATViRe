@@ -34,7 +34,12 @@ def run_inference(model_dir: Path, df: pd.DataFrame) -> tuple[float, object]:
     scaler_past = scalers["scaler_past"]
     scaler_future = scalers["scaler_future"]
 
-    model = TFTModel.load(str(model_dir / "tft_model"))
+    # PyTorch >=2.6 exige weights_only=False para checkpoints Darts/PL con hiperparámetros.
+    model = TFTModel.load(
+        str(model_dir / "tft_model"),
+        weights_only=False,
+        map_location="cpu",
+    )
 
     target = TimeSeries.from_dataframe(df, value_cols=["target_risk"])
     past = TimeSeries.from_dataframe(df, value_cols=PAST_COLS)
