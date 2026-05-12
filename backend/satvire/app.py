@@ -82,6 +82,10 @@ def create_app() -> Flask:
         if not require_key():
             return jsonify({"error": "unauthorized"}), 401
         node = request.args.get("node_id", "GLOBAL")
+        try:
+            lim = min(max(int(request.args.get("limit", "200")), 1), 500)
+        except ValueError:
+            lim = 200
         with get_conn() as conn, conn.cursor() as cur:
             cur.execute(
                 """
@@ -89,9 +93,9 @@ def create_app() -> Flask:
                 FROM predictions
                 WHERE node_id = %s
                 ORDER BY time DESC
-                LIMIT 50
+                LIMIT %s
                 """,
-                (node,),
+                (node, lim),
             )
             rows = cur.fetchall()
         out = [

@@ -130,16 +130,20 @@ export SATVIRE_API_URL=http://localhost:8000
 export SATVIRE_API_KEY=devkey
 # Opcional: intervalo entre consultas a la API en ms (por defecto 15000)
 export DASH_POLL_MS=10000
+export DASH_PREDICTIONS_LIMIT=280
 export DASH_PORT=8050
 python dashboard/app.py
 ```
 
-El panel incluye **KPIs** (última probabilidad, nivel, lecturas en 36 h, **horizonte predictivo estimado** a partir de `model_meta.json`, **próximo ciclo de inferencia** aproximado), **serie contextual** de precipitación/LVDT (`GET /api/v1/readings/recent`), **mapa** de zonificación de amenaza (GeoJSON del Anexo A; opcional `SATVIRE_GEOJSON=/ruta/al/archivo.geojson`), gráfico de predicciones, tabla y alertas. Estilos en `dashboard/assets/style.css`. Todo se **actualiza solo** según `DASH_POLL_MS`.
+El panel incluye **KPIs** (última probabilidad, nivel, lecturas en 36 h, **horizonte predictivo estimado** a partir de `model_meta.json`, **próximo ciclo de inferencia** aproximado), **serie contextual** de precipitación/LVDT (`GET /api/v1/readings/recent`), **mapa** de zonificación (Anexo A; el sector **Villarrica** está en **Soacha, Cundinamarca**, no en Tolima — el mapa base OSM muestra nombres locales de Soacha). GeoJSON opcional: `SATVIRE_GEOJSON=/ruta/al/archivo.geojson`. Gráfico de predicciones y tabla (hasta **200** filas visibles; la API admite `limit` hasta **500**). Variables útiles: `DASH_POLL_MS`, `DASH_PREDICTIONS_LIMIT` (p. ej. `300`). Estilos en `dashboard/assets/style.css`. Todo se **actualiza solo** según `DASH_POLL_MS`.
 
 Endpoints útiles para integraciones (cabecera `X-API-Key`):
 
 - `GET /api/v1/context` — hora del servidor, conteo de lecturas 36 h, última telemetría, última predicción GLOBAL, `next_inference_eta_utc` (estimado), horizonte del modelo.  
-- `GET /api/v1/readings/recent?limit=400&node_id=NODO-01` — serie reciente para contexto (hasta 2000 puntos).
+- `GET /api/v1/readings/recent?limit=400&node_id=NODO-01` — serie reciente para contexto (hasta 2000 puntos).  
+- `GET /api/v1/predictions/latest?node_id=GLOBAL&limit=250` — historial de predicciones (por defecto 200 filas, máximo 500).
+
+La **frecuencia de nuevos puntos** en el gráfico la marca el **worker** (`WORKER_INTERVAL_SEC` en `docker-compose.yml`, p. ej. 45 s en demo): cada ciclo inserta una fila en `predictions` si hay datos suficientes.
 
 ### 6. Orden mínimo para ver stack + Dash en local
 

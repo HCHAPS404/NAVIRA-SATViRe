@@ -24,6 +24,29 @@ def test_health(client):
     assert r.json["status"] == "ok"
 
 
+@patch("satvire.app.get_conn")
+def test_predictions_latest_limit(mock_get_conn, client):
+    cur_obj = MagicMock()
+    cur_obj.fetchall.return_value = []
+    cur_cm = MagicMock()
+    cur_cm.__enter__.return_value = cur_obj
+    cur_cm.__exit__.return_value = None
+    conn = MagicMock()
+    conn.cursor.return_value = cur_cm
+    outer = MagicMock()
+    outer.__enter__.return_value = conn
+    outer.__exit__.return_value = None
+    mock_get_conn.return_value = outer
+
+    r = client.get(
+        "/api/v1/predictions/latest?node_id=GLOBAL&limit=300",
+        headers={"X-API-Key": "testkey"},
+    )
+    assert r.status_code == 200
+    call_args = cur_obj.execute.call_args[0]
+    assert call_args[1] == ("GLOBAL", 300)
+
+
 def test_ingest_unauthorized(client):
     r = client.post("/api/v1/ingest", json={"readings": []})
     assert r.status_code == 401

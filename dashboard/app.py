@@ -16,6 +16,8 @@ from dash import dcc, html
 API_URL = os.environ.get("SATVIRE_API_URL", "http://localhost:8000").rstrip("/")
 API_KEY = os.environ.get("SATVIRE_API_KEY", "devkey")
 POLL_MS = max(3_000, int(os.environ.get("DASH_POLL_MS", "12000")))
+# Cuántas filas de predicciones pedir a la API (máx. 500 en backend).
+PREDICTIONS_FETCH_LIMIT = min(500, max(50, int(os.environ.get("DASH_PREDICTIONS_LIMIT", "250"))))
 
 ROOT = Path(__file__).resolve().parents[1]
 GEO_PATH = Path(os.environ.get("SATVIRE_GEOJSON", str(ROOT / "anexos/A_zonificacion_amenaza/amenaza_villarrica.geojson")))
@@ -87,7 +89,15 @@ def _fig_map() -> go.Figure:
         )
     )
     fig.update_layout(
-        title="Zonificación de amenaza — Villarrica (Anexo A)",
+        title=dict(
+            text=(
+                "Zonificación de amenaza — sector Villarrica (Anexo A)<br>"
+                "<sup>Comuna IV, Soacha, Cundinamarca (no Tolima). "
+                "Los nombres OSM (p. ej. Altos de la Florida) corresponden al área de estudio.</sup>"
+            ),
+            x=0.02,
+            xanchor="left",
+        ),
         mapbox_style="open-street-map",
         mapbox_zoom=12.8,
         mapbox_center={"lat": 4.5635, "lon": -74.216},
@@ -125,23 +135,46 @@ def _fig_context_series(items: list) -> go.Figure:
     return fig
 
 
-def _fig_predictions(items: list) -> go.Figure:
+def _fig_predictions(items: list, n_points: int) -> go.Figure:
     fig = go.Figure()
     if not items:
         fig.update_layout(title="Predicciones GLOBAL: sin datos")
         return fig
     xs = [p["time"] for p in items][::-1]
     ys = [p["probability_max"] for p in items][::-1]
-    fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers", name="P máx.", line=dict(color="#1abc9c")))
+    fig.add_trace(
+        go.Scatter(
+            x=xs,
+            y=ys,
+            mode="lines+markers",
+            name="P máx.",
+            line=dict(color="#1abc9c", shape="hv"),
+            marker=dict(size=8),
+        )
+    )
     fig.update_layout(
-        title="Probabilidad máxima por ciclo de inferencia",
+        title=dict(
+            text=(
+                "Probabilidad máxima por ciclo de inferencia<br>"
+                f"<sup>{n_points} puntos mostrados (uno por ciclo del worker). "
+                "Aumentan con el tiempo o acortando WORKER_INTERVAL_SEC en compose.</sup>"
+            ),
+            x=0.02,
+            xanchor="left",
+        ),
         yaxis_range=[0, 1],
-        height=300,
+        height=340,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#111820",
         font=dict(color="#e8eef7"),
-        xaxis=dict(gridcolor="#2a3544"),
+        xaxis=dict(
+            type="date",
+            gridcolor="#2a3544",
+            tickformat="%H:%M<br>%d %b",
+            title="Tiempo (UTC)",
+        ),
         yaxis=dict(gridcolor="#2a3544", title="Probabilidad"),
+        hovermode="x unified",
     )
     return fig
 
@@ -239,9 +272,10 @@ def _kpi_row(ctx: dict | None, err_ctx: str | None) -> html.Div:
     )
 
 
-def _pred_table(items: list) -> html.Table | html.P:
+def _pred_table(items: list) -> html.Div:
     if not items:
-        return html.P("Sin predicciones.")
+        return html.Div([html.P("Sin predicciones.")])
+    cap = min(len(items), 200)
     hdr = html.Tr(
         [
             html.Th("Hora UTC"),
@@ -251,7 +285,7 @@ def _pred_table(items: list) -> html.Table | html.P:
         ]
     )
     rows = []
-    for p in items[:40]:
+    for p in items[: min(len(items), 200)]:
         rows.append(
             html.Tr(
                 [
@@ -262,7 +296,16 @@ def _pred_table(items: list) -> html.Table | html.P:
                 ]
             )
         )
-    return html.Table([hdr, *rows])
+    table = html.Table([hdr, *rows])
+    return html.Div(
+        [
+            html.P(
+                f"{len(items)} ciclo(s) en esta consulta · mostrando {cap} filas (orden: más reciente arriba).",
+                style={"fontSize": "0.82rem", "color": "#8b9bb4", "margin": "0 0 0.5rem"},
+            ),
+            table,
+        ]
+    )
 
 
 def _alerts_block(items: list, err: str | None) -> html.Div:
@@ -288,9 +331,9 @@ app.layout = html.Div(
                 html.Div(
                     className="sub",
                     children=(
-                        "Panel con sondeo automático a la API, contexto instrumental, "
-                        "horizonte predictivo estimado y mapa de amenaza (Anexo A). "
-                        f"Intervalo de actualización UI: {POLL_MS // 1000} s."
+                        "Área de estudio: Villarrica (Comuna IV de Soacha, Cundinamarca), no Tolima. "
+                        "Panel con sondeo a la API, contexto instrumental y mapa Anexo A. "
+                        f"UI cada {POLL_MS // 1000} s · hasta {PREDICTIONS_FETCH_LIMIT} predicciones por consulta."
                     ),
                 ),
             ],
@@ -344,7 +387,9 @@ def refresh(_):
     if e_ctx:
         errs.append(f"contexto: {e_ctx}")
 
-    preds_j, e_p, ms_p = _get("/api/v1/predictions/latest?node_id=GLOBAL")
+    preds_j, e_p, ms_p = _get(
+        f"/api/v1/predictions/latest?node_id=GLOBAL&limit={PREDICTIONS_FETCH_LIMIT}"
+    )
     timings.append(f"predicciones {ms_p:.0f} ms")
     if e_p:
         errs.append(f"predicciones: {e_p}")
@@ -378,7 +423,7 @@ def refresh(_):
     status = html.Div(status_children)
 
     return (
-        _fig_predictions(items),
+        _fig_predictions(items, len(items)),
         _fig_context_series(ritems),
         _pred_table(items),
         _alerts_block(aitems, e_a),

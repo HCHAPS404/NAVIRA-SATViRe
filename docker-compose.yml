@@ -19,7 +19,8 @@ services:
       DATABASE_URL: postgresql://satvire:satvire@db:5432/satvire
       API_KEY: devkey
       PORT: "8000"
-      WORKER_INTERVAL_SEC: "120"
+      # Ciclo del worker: menor = más puntos en el gráfico (más carga CPU con TFT).
+      WORKER_INTERVAL_SEC: "45"
       TFT_MODEL_DIR: /app/anexos/D_modelo_tft/models/run_quick
       SENSOR_CADENCE_MIN: "5"
     ports:
@@ -35,7 +36,7 @@ services:
     environment:
       DATABASE_URL: postgresql://satvire:satvire@db:5432/satvire
       TFT_MODEL_DIR: /app/anexos/D_modelo_tft/models/run_quick
-      WORKER_INTERVAL_SEC: "120"
+      WORKER_INTERVAL_SEC: "45"
       TWILIO_ACCOUNT_SID: ""
       TWILIO_AUTH_TOKEN: ""
       TWILIO_FROM_NUMBER: ""
