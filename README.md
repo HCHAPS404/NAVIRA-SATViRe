@@ -61,13 +61,23 @@ cd NAVIRA-SATViRe
 cp backend/.env.example backend/.env
 ```
 
-### 2. Base de datos y API (Docker)
+### 2. Base de datos y API (Docker o Podman)
 
 ```bash
 docker compose up -d --build
 ```
 
 La API queda en `http://localhost:8000` con clave por defecto `devkey` (cámbiela antes de cualquier despliegue).
+
+**Podman (p. ej. Arch Linux):** active el socket de usuario y apunte el cliente Docker al mismo:
+
+```bash
+systemctl --user start podman.socket
+export DOCKER_HOST=unix:///run/user/$(id -u)/podman/podman.sock
+docker compose up -d --build
+```
+
+Si `docker compose` falla con *connection refused* al socket, el servicio anterior no está en marcha.
 
 ### 3. Datos sintéticos y entrenamiento TFT (Anexo D)
 
@@ -97,20 +107,43 @@ Los artefactos (`tft_model/`, `scalers.pkl`, `model_meta.json`) quedan bajo `ane
 
 ### 4. Poblar lecturas de prueba y verificar worker
 
+El worker necesita **al menos ~400 lecturas** en las **últimas 36 h** (véase `backend/satvire/worker.py`). Con el compose en marcha:
+
 ```bash
+# Opción A: Postgres expuesto en localhost (puerto 5432 del compose)
 export DATABASE_URL=postgresql://satvire:satvire@localhost:5432/satvire
 python backend/scripts/seed_readings.py 2500
-# el worker del compose insertará predicciones cuando exista modelo en TFT_MODEL_DIR
+
+# Opción B: sembrar desde el contenedor de la API (útil con Podman)
+docker compose exec -T api python backend/scripts/seed_readings.py 1200
 ```
 
-### 5. Panel Dash
+Tras sembrar, el worker puede tardar un ciclo (`WORKER_INTERVAL_SEC`, por defecto 120 s) o puede reiniciarse: `docker compose restart worker`. La API del modelo está en `TFT_MODEL_DIR` dentro del compose (`anexos/D_modelo_tft/models/run_quick`).
+
+### 5. Panel Dash (consultas continuas a la API)
+
+Instale dependencias, apunte a la API y abra **http://127.0.0.1:8050** (o el puerto que defina).
 
 ```bash
 pip install -r dashboard/requirements.txt
 export SATVIRE_API_URL=http://localhost:8000
 export SATVIRE_API_KEY=devkey
+# Opcional: intervalo entre consultas a la API en ms (por defecto 15000)
+export DASH_POLL_MS=10000
+export DASH_PORT=8050
 python dashboard/app.py
 ```
+
+El panel muestra el gráfico de probabilidades, una **tabla** de las últimas predicciones `GLOBAL` y **alertas** recientes; todo se **actualiza solo** según `DASH_POLL_MS`.
+
+### 6. Orden mínimo para ver stack + Dash en local
+
+1. Pasos del **§2** (compose arriba).  
+2. **§4** (seed ≥1200 filas recomendado si prueba corta).  
+3. Esperar al worker o `docker compose restart worker`.  
+4. Comprobar `curl -s http://localhost:8000/health` y predicciones:  
+   `curl -s -H 'X-API-Key: devkey' 'http://localhost:8000/api/v1/predictions/latest?node_id=GLOBAL'`.  
+5. **§5** (Dash en otra terminal).
 
 ---
 
