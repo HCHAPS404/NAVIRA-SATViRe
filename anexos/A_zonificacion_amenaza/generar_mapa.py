@@ -2,8 +2,8 @@
 """
 Genera mapa interactivo (Folium) para Anexo A y puntos de eventos ilustrativos.
 
-Las coordenadas son orientativas para Altos de Cazuca / Villarrica; el despliegue
-institucional exige alineacion con cartografia IGAC y capas oficiales SGC.
+Referencia de emplazamiento: 4.572051 N, -74.296262 (Soacha, Cundinamarca), acorde
+a cartografia de trabajo del informe; validar con IGAC y capas oficiales SGC.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def seed_points_in_bbox(n: int, bbox: tuple[float, float, float, float], seed: i
 
 def main() -> None:
     amenaza = json.loads((ROOT / "amenaza_villarrica.geojson").read_text(encoding="utf-8"))
-    bbox = (-74.2235, 4.5585, -74.2080, 4.5695)
+    bbox = (-74.304012, 4.566551, -74.288512, 4.577551)
     pts = seed_points_in_bbox(47, bbox, seed=11)
     feats = []
     for lon, lat, idx in pts:
@@ -48,7 +48,7 @@ def main() -> None:
     coll = {"type": "FeatureCollection", "features": feats}
     (ROOT / "eventos_simma_2010_2022.geojson").write_text(json.dumps(coll, indent=2), encoding="utf-8")
 
-    center = (4.5645, -74.2155)
+    center = (4.572051, -74.296262)
     m = folium.Map(location=center, zoom_start=15, tiles="OpenStreetMap")
     folium.GeoJson(amenaza, name="Zonificacion amenaza", style_function=lambda x: {
         "fillColor": {"alta": "#d73027", "media": "#fc8d59", "baja": "#fee08b"}.get(

@@ -5,11 +5,15 @@
   "features": [
     {
       "type": "Feature",
-      "properties": { "amenaza": "alta", "fuente": "SGC SIMMA 2022; informe SAT-ViRe", "nota": "Poligono orientativo; validar en campo con PMGRD Soacha 2023" },
+      "properties": {
+        "amenaza": "alta",
+        "fuente": "SGC SIMMA 2022; informe SAT-ViRe",
+        "nota": "Poligono orientativo; centro zona alta alineado a referencia cartografica 4.572051,-74.296262 (Soacha, Cundinamarca). Validar en campo con PMGRD Soacha."
+      },
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
-          [-74.2235, 4.5585], [-74.2080, 4.5585], [-74.2080, 4.5695], [-74.2235, 4.5695], [-74.2235, 4.5585]
+          [-74.304012, 4.566551], [-74.288512, 4.566551], [-74.288512, 4.577551], [-74.304012, 4.577551], [-74.304012, 4.566551]
         ]]
       }
     },
@@ -19,7 +23,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
-          [-74.2280, 4.5560], [-74.2055, 4.5560], [-74.2055, 4.5720], [-74.2280, 4.5720], [-74.2280, 4.5560]
+          [-74.308512, 4.564051], [-74.286012, 4.564051], [-74.286012, 4.580051], [-74.308512, 4.580051], [-74.308512, 4.564051]
         ]]
       }
     },
@@ -29,7 +33,7 @@
       "geometry": {
         "type": "Polygon",
         "coordinates": [[
-          [-74.2350, 4.5520], [-74.2000, 4.5520], [-74.2000, 4.5760], [-74.2350, 4.5760], [-74.2350, 4.5520]
+          [-74.315512, 4.560051], [-74.280512, 4.560051], [-74.280512, 4.584051], [-74.315512, 4.584051], [-74.315512, 4.560051]
         ]]
       }
     }

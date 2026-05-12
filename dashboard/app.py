@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import time
 from datetime import datetime, timezone
@@ -36,6 +37,52 @@ def _load_geo() -> dict | None:
 
 
 GEOJSON = _load_geo()
+
+
+def _geojson_sw_ne(geo: dict) -> tuple[float, float, float, float]:
+    """Sur, oeste, norte, este (WGS84, grados) a partir de todas las geometrías."""
+    lats: list[float] = []
+    lons: list[float] = []
+    for feat in geo.get("features", []):
+        g = feat.get("geometry") or {}
+        t = g.get("type")
+        coords = g.get("coordinates") or []
+
+        def walk_ring(ring: list) -> None:
+            for pt in ring:
+                if len(pt) >= 2:
+                    lons.append(float(pt[0]))
+                    lats.append(float(pt[1]))
+
+        if t == "Polygon":
+            for ring in coords:
+                walk_ring(ring)
+        elif t == "MultiPolygon":
+            for poly in coords:
+                for ring in poly:
+                    walk_ring(ring)
+    if not lats:
+        return 4.560051, -74.315512, 4.584051, -74.280512
+    return min(lats), min(lons), max(lats), max(lons)
+
+
+def _mapbox_center_zoom_from_geo(geo: dict) -> tuple[dict[str, float], float]:
+    """Centro y zoom para alinear el panel con el mapa del Anexo A (OSM) y dejar margen al este (río Bogotá)."""
+    s, w, n, e = _geojson_sw_ne(geo)
+    lat_span = max(n - s, 1e-9)
+    lon_span = max(e - w, 1e-9)
+    s -= lat_span * 0.08
+    n += lat_span * 0.12
+    w -= lon_span * 0.12
+    e += lon_span * 0.38
+    lat_c = (s + n) / 2.0
+    lon_c = (w + e) / 2.0
+    lon_diff = max(e - w, 1e-9)
+    map_w = 780.0
+    z_lon = math.log2(360.0 * map_w / (256.0 * lon_diff))
+    zoom = min(16.2, max(14.3, z_lon - 0.1))
+    return {"lat": lat_c, "lon": lon_c}, zoom
+
 
 app = dash.Dash(__name__, assets_folder="assets")
 app.title = "SAT-ViRe | Panel"
@@ -88,19 +135,20 @@ def _fig_map() -> go.Figure:
             colorbar=dict(title="Amenaza", tickvals=[1, 2, 3], ticktext=["baja", "media", "alta"]),
         )
     )
+    center, zoom = _mapbox_center_zoom_from_geo(GEOJSON)
     fig.update_layout(
         title=dict(
             text=(
-                "Zonificación de amenaza — sector Villarrica (Anexo A)<br>"
-                "<sup>Comuna IV, Soacha, Cundinamarca (no Tolima). "
-                "Los nombres OSM (p. ej. Altos de la Florida) corresponden al área de estudio.</sup>"
+                "Zonificación de amenaza — Villarrica (Anexo A)<br>"
+                "<sup>Comuna IV, Soacha, Cundinamarca; encuadre alineado al GeoJSON del anexo "
+                "(margen al este para el valle del Río Bogotá en OSM).</sup>"
             ),
             x=0.02,
             xanchor="left",
         ),
         mapbox_style="open-street-map",
-        mapbox_zoom=12.8,
-        mapbox_center={"lat": 4.5635, "lon": -74.216},
+        mapbox_zoom=zoom,
+        mapbox_center=center,
         height=380,
         margin=dict(l=0, r=0, t=40, b=0),
         paper_bgcolor="rgba(0,0,0,0)",

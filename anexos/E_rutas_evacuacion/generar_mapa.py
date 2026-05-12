@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 
 def main() -> None:
     rutas = json.loads((ROOT / "rutas_evacuacion.geojson").read_text(encoding="utf-8"))
-    center = (4.5615, -74.2145)
+    center = (4.569551, -74.295012)
     m = folium.Map(location=center, zoom_start=16, tiles="OpenStreetMap")
     style = {"color": "#08519c", "weight": 4, "opacity": 0.85}
     folium.GeoJson(rutas, name="Rutas", style_function=lambda _: style).add_to(m)
